@@ -1,0 +1,78 @@
+<svg viewBox="0 0 720 1030" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura del sistema en cinco capas: cuerpo humano, sensor, acondicionamiento, microcontrolador y actuador o alerta">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E1735A"/></marker><radialGradient id="sombra"><stop offset="0" stop-color="#8D8473" stop-opacity=".45"/><stop offset="1" stop-color="#8D8473" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="360" cy="1000" rx="240" ry="22" fill="url(#sombra)"/>
+<path d="M140 884 L340 964 L340 978 L140 898 Z" fill="#172468"/><path d="M540 884 L340 964 L340 978 L540 898 Z" fill="#0E1747"/><path d="M340 804 L540 884 L340 964 L140 884 Z" fill="#2B3F98"/>
+<g transform="matrix(0.9285 -0.3714 0.9285 0.3714 340 884)"><text x="0" y="2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="21.3" font-weight="700" letter-spacing=".6" fill="#FFFFFF" text-anchor="middle">ACTUADOR / ALERTA</text><text x="0" y="26" font-size="14" fill="#C9D3EE" text-anchor="middle" letter-spacing=".6">OLED y app de registro</text></g>
+<path d="M360.0 784 L360.0 800" stroke="#E1735A" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+<text x="374.0" y="798.0" font-size="13" font-weight="700" fill="#B34A33" text-anchor="start" font-style="italic">datos por USB e I²C</text>
+<path d="M180 688 L380 768 L380 782 L180 702 Z" fill="#FFFFFF" stroke="#172468" stroke-width="2"/><path d="M580 688 L380 768 L380 782 L580 702 Z" fill="#E3E8F6" stroke="#172468" stroke-width="2"/>
+<path d="M380 608 L580 688 L380 768 L180 688 Z" fill="#FFFFFF" stroke="#172468" stroke-width="2.4"/>
+<g transform="matrix(0.9285 -0.3714 0.9285 0.3714 380 688)"><text x="0" y="2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="22.6" font-weight="700" letter-spacing=".6" fill="#172468" text-anchor="middle">MICROCONTROLADOR</text><text x="0" y="26" font-size="14" fill="#5E6480" text-anchor="middle" letter-spacing=".6">ESP32-WROOM-32</text></g>
+<path d="M360.0 588 L360.0 604" stroke="#E1735A" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+<text x="374.0" y="602.0" font-size="13" font-weight="700" fill="#B34A33" text-anchor="start" font-style="italic">0 – 3.3 V</text>
+<path d="M140 492 L340 572 L340 586 L140 506 Z" fill="#172468"/><path d="M540 492 L340 572 L340 586 L540 506 Z" fill="#0E1747"/><path d="M340 412 L540 492 L340 572 L140 492 Z" fill="#2B3F98"/>
+<g transform="matrix(0.9285 -0.3714 0.9285 0.3714 340 492)"><text x="0" y="2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="21.3" font-weight="700" letter-spacing=".6" fill="#FFFFFF" text-anchor="middle">ACONDICIONAMIENTO</text><text x="0" y="26" font-size="14" fill="#C9D3EE" text-anchor="middle" letter-spacing=".6">red resistiva</text></g>
+<path d="M360.0 392 L360.0 408" stroke="#E1735A" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+<text x="374.0" y="406.0" font-size="13" font-weight="700" fill="#B34A33" text-anchor="start" font-style="italic">envolvente analógica</text>
+<path d="M180 296 L380 376 L380 390 L180 310 Z" fill="#FFFFFF" stroke="#172468" stroke-width="2"/><path d="M580 296 L380 376 L380 390 L580 310 Z" fill="#E3E8F6" stroke="#172468" stroke-width="2"/>
+<path d="M380 216 L580 296 L380 376 L180 296 Z" fill="#FFFFFF" stroke="#172468" stroke-width="2.4"/>
+<g transform="matrix(0.9285 -0.3714 0.9285 0.3714 380 296)"><text x="0" y="2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="27.0" font-weight="700" letter-spacing=".6" fill="#172468" text-anchor="middle">SENSOR</text><text x="0" y="26" font-size="14" fill="#5E6480" text-anchor="middle" letter-spacing=".6">electrodos y módulo EMG</text></g>
+<path d="M360.0 196 L360.0 212" stroke="#E1735A" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+<text x="374.0" y="210.0" font-size="13" font-weight="700" fill="#B34A33" text-anchor="start" font-style="italic">PAUM · µV–mV</text>
+<path d="M140 100 L340 180 L340 194 L140 114 Z" fill="#172468"/><path d="M540 100 L340 180 L340 194 L540 114 Z" fill="#0E1747"/><path d="M340 20 L540 100 L340 180 L140 100 Z" fill="#2B3F98"/>
+<g transform="matrix(0.9285 -0.3714 0.9285 0.3714 340 100)"><text x="0" y="2" font-family="Avenir Next Condensed, Helvetica Neue, sans-serif" font-size="27.0" font-weight="700" letter-spacing=".6" fill="#FFFFFF" text-anchor="middle">CUERPO HUMANO</text><text x="0" y="26" font-size="14" fill="#C9D3EE" text-anchor="middle" letter-spacing=".6">bíceps braquial</text></g>
+<path d="M2 38 C12 24 32 24 42 38 C32 52 12 52 2 38 Z M-6 38 L2 38 M42 38 L50 38 M12 33 C22 30 27 30 34 34 M10 42 C22 46 27 46 32 43" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="34" font-size="13.5" font-weight="700" fill="#172468" text-anchor="start" letter-spacing="1">CONTRACCIÓN</text>
+<text x="50" y="51" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >isométrica sostenida</text>
+<path d="M20 61 L180 61 L216.0 69.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="216.0" cy="69.6" r="3" fill="#E1735A"/>
+<circle cx="698" cy="38" r="16" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="698" cy="38" r="7" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="698" cy="38" r="2" fill="#172468"/>
+<text x="670" y="34" font-size="13.5" font-weight="700" fill="#172468" text-anchor="end" letter-spacing="1">PIEL</text>
+<text x="670" y="51" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >registro no invasivo</text>
+<path d="M700 61 L540 61 L464.0 69.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="464.0" cy="69.6" r="3" fill="#E1735A"/>
+<circle cx="22" cy="234" r="16" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="234" r="7" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="234" r="2" fill="#172468"/>
+<text x="50" y="230" font-size="13.5" font-weight="700" fill="#172468" text-anchor="start" letter-spacing="1">Ag/AgCl</text>
+<text x="50" y="247" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >E1 · E2 · REF</text>
+<text x="50" y="262" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >SENIAM, 20 mm</text>
+<path d="M20 272 L180 272 L256.0 265.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="256.0" cy="265.6" r="3" fill="#E1735A"/>
+<rect x="681" y="222" width="34" height="24" rx="3" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M687 236 l5 0 l3 -8 l4 14 l3 -6 l7 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="230" font-size="13.5" font-weight="700" fill="#172468" text-anchor="end" letter-spacing="1">MÓDULO EMG</text>
+<text x="670" y="247" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >amplifica, rectifica</text>
+<text x="670" y="262" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >y suaviza</text>
+<path d="M700 272 L540 272 L504.0 265.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="504.0" cy="265.6" r="3" fill="#E1735A"/>
+<path d="M-2 430 L8 430 l3 -8 l5 16 l5 -16 l5 16 l5 -16 l3 8 L46 430" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="426" font-size="13.5" font-weight="700" fill="#172468" text-anchor="start" letter-spacing="1">R1 · R2 · R3</text>
+<text x="50" y="443" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >100 kΩ · 10 kΩ</text>
+<path d="M20 453 L180 453 L216.0 461.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="216.0" cy="461.6" r="3" fill="#E1735A"/>
+<path d="M674 430 L684 430 l3 -8 l5 16 l5 -16 l5 16 l5 -16 l3 8 L722 430" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="426" font-size="13.5" font-weight="700" fill="#172468" text-anchor="end" letter-spacing="1">OFFSET 1.57 V</text>
+<text x="670" y="443" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >ganancia 0.048</text>
+<path d="M700 453 L540 453 L464.0 461.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="464.0" cy="461.6" r="3" fill="#E1735A"/>
+<rect x="9" y="613" width="26" height="26" rx="3" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 613 l0 -6 M14 639 l0 6 M9 618 l-6 0 M35 618 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 613 l0 -6 M22 639 l0 6 M9 626 l-6 0 M35 626 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 613 l0 -6 M30 639 l0 6 M9 634 l-6 0 M35 634 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="622" font-size="13.5" font-weight="700" fill="#172468" text-anchor="start" letter-spacing="1">ADC 12 BIT</text>
+<text x="50" y="639" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >GPIO34 · 1 kHz</text>
+<path d="M20 649 L180 649 L256.0 657.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="256.0" cy="657.6" r="3" fill="#E1735A"/>
+<rect x="685" y="613" width="26" height="26" rx="3" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M690 613 l0 -6 M690 639 l0 6 M685 618 l-6 0 M711 618 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M698 613 l0 -6 M698 639 l0 6 M685 626 l-6 0 M711 626 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M706 613 l0 -6 M706 639 l0 6 M685 634 l-6 0 M711 634 l6 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="622" font-size="13.5" font-weight="700" fill="#172468" text-anchor="end" letter-spacing="1">FreeRTOS</text>
+<text x="670" y="639" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >bloques de 10 ms</text>
+<text x="670" y="654" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >umbral 3σ</text>
+<path d="M700 664 L540 664 L504.0 657.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="504.0" cy="657.6" r="3" fill="#E1735A"/>
+<rect x="2" y="809" width="40" height="26" rx="2" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 826 l7 0 l3 -8 l4 10 l3 -4 l11 0" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="818" font-size="13.5" font-weight="700" fill="#172468" text-anchor="start" letter-spacing="1">OLED</text>
+<text x="50" y="835" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="start" >REPOSO / ACTIVO</text>
+<path d="M20 845 L180 845 L216.0 853.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="216.0" cy="853.6" r="3" fill="#E1735A"/>
+<rect x="682" y="808" width="32" height="21" rx="2" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M675 834 L721 834 L717 829 L679 829 Z" stroke="#172468" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="818" font-size="13.5" font-weight="700" fill="#172468" text-anchor="end" letter-spacing="1">APP</text>
+<text x="670" y="835" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >gráfica en vivo</text>
+<text x="670" y="850" font-size="12.5" font-weight="400" fill="#5E6480" text-anchor="end" >y archivo CSV</text>
+<path d="M700 860 L540 860 L464.0 853.6" stroke="#172468" stroke-width="1.1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="464.0" cy="853.6" r="3" fill="#E1735A"/>
+</svg>

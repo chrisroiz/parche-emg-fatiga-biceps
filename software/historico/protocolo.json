@@ -1,0 +1,41 @@
+{
+  "nombre": "EMG de superficie - biceps braquial, protocolo piloto",
+  "musculo": "Biceps braquial (brazo dominante)",
+  "nota": "Editen 'ensayos' para ajustar el protocolo a lo que pide el documento del proyecto. Cada fase dura 'segundos' y su nombre queda guardado en la columna 'fase' del CSV.",
+  "ensayos": [
+    {
+      "id": "reposo",
+      "instruccion": "Sentado, brazo apoyado sobre la mesa con el codo a 90 grados. Relaja completamente el brazo.",
+      "repeticiones": 1,
+      "fases": [["reposo", 30]]
+    },
+    {
+      "id": "cvm",
+      "instruccion": "Contraccion voluntaria maxima: con el codo a 90 grados, empuja hacia arriba contra la mano de un companero lo mas fuerte que puedas cuando se indique CONTRAE.",
+      "repeticiones": 3,
+      "descanso_entre_repeticiones_s": 60,
+      "fases": [["reposo", 5], ["contraccion", 5], ["reposo", 5]]
+    },
+    {
+      "id": "carga_0p5kg",
+      "instruccion": "Sostén una botella de 0.5 L (0.5 kg) con el codo a 90 grados cuando se indique CONTRAE.",
+      "repeticiones": 3,
+      "descanso_entre_repeticiones_s": 30,
+      "fases": [["reposo", 5], ["contraccion", 10], ["reposo", 5]]
+    },
+    {
+      "id": "carga_1kg",
+      "instruccion": "Sostén una botella de 1 L (1 kg) con el codo a 90 grados cuando se indique CONTRAE.",
+      "repeticiones": 3,
+      "descanso_entre_repeticiones_s": 30,
+      "fases": [["reposo", 5], ["contraccion", 10], ["reposo", 5]]
+    },
+    {
+      "id": "carga_2kg",
+      "instruccion": "Sostén una botella de 2 L (2 kg) con el codo a 90 grados cuando se indique CONTRAE.",
+      "repeticiones": 3,
+      "descanso_entre_repeticiones_s": 30,
+      "fases": [["reposo", 5], ["contraccion", 10], ["reposo", 5]]
+    }
+  ]
+}

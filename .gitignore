@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+._*
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Fotos (no se publican en el repositorio)
+docs/figuras/foto_*
+herramientas/cartel/img/foto_*
+# Salidas temporales del cartel
+herramientas/cartel/cartel_final.html
+herramientas/cartel/cartel.pdf
+herramientas/cartel/prev*.png
+# Arduino
+build/

@@ -1,0 +1,8 @@
+# Dependencias de app_registro_emg.py y analizar_envolvente.py
+# (instalar dentro del entorno virtual .venv).
+# tkinter no se instala con pip: viene con Python (ver README_registro.md).
+pyserial>=3.5
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.11       # solo para analizar_envolvente.py

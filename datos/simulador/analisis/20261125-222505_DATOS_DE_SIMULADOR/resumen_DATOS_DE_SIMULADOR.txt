@@ -1,0 +1,93 @@
+==============================================================================
+ANÁLISIS DE LA ENVOLVENTE EMG – fatiga del bíceps braquial
+==============================================================================
+
+*** DATOS DE SIMULADOR: NO SON DATOS REALES DEL ESTUDIO ***
+
+Fecha del análisis: 2026-11-25 22:25
+Carpeta de datos:   ~/Desktop/Registros_EMG_PRUEBAS_SIMULADOR
+Script:             analizar_envolvente.py v1.0
+Criterio:           registros 'contraccion' con estado OK o REVISAR en la bitácora; α = 0.05
+
+1. REGISTROS
+------------------------------------------------------------------------------
+Contracciones en la bitácora: 10 (OK: 9, REVISAR: 1)
+Participantes analizados: 8
+Excluidos al analizar:
+  - S07/S07_E01_contraccion_20261125-222159.csv: la contracción duró 11.0 s (< 12 s): no se puede segmentar
+Ensayos válidos adicionales NO usados (se usa el primero de cada sujeto):
+  - S03 E02 (S03/S03_E02_contraccion_20261125-221825.csv)
+Advertencias:
+  - S05/S05_E01_contraccion_20261125-222019.csv: solo hay 1.58 s de reposo antes del inicio (mínimo 2 s)
+  - S06/S06_E01_contraccion_20261125-222103.csv: se perdió el 1.81 % de las muestras
+
+Validación de cada archivo (paso 1):
+  archivo                                          t_s mon.  perdidas      %      Hz
+  S01/S01_E01_contraccion_20261125-221552.csv            sí        15   0.29   99.71
+  S02/S02_E01_contraccion_20261125-221652.csv            sí        12   0.27   99.73
+  S03/S03_E01_contraccion_20261125-221744.csv            sí         6   0.16   99.84
+  S03/S03_E02_contraccion_20261125-221825.csv            sí         8   0.25   99.75
+  S04/S04_E01_contraccion_20261125-221905.csv            sí        13   0.19   99.81
+  S05/S05_E01_contraccion_20261125-222019.csv            sí         7   0.19   99.81
+  S06/S06_E01_contraccion_20261125-222103.csv            sí        87   1.81   98.19
+  S07/S07_E01_contraccion_20261125-222159.csv            sí         5   0.28   99.72
+  S08/S08_E01_contraccion_20261125-222235.csv            sí         7   0.21   99.79
+  S09/S09_E01_contraccion_20261125-222316.csv            sí         8   0.19   99.81
+
+2. MÉTODO
+------------------------------------------------------------------------------
+- Nivel de reposo: mediana de adc entre el inicio del registro y inicio_contraccion (mínimo 2 s). Señal = |adc − nivel de reposo|.
+- Envolvente: media de la señal en ventanas de 1 s con paso de 0.5 s (traslape 50 %), solo entre inicio_contraccion y fin_contraccion.
+- Segmentos: transitorio = primeros 2 s (excluido); basal = 2–7 s; final = últimos 5 s. Solo cuentan las ventanas completamente dentro de cada segmento.
+- Normalización: cada ventana en % de la media del segmento basal (basal = 100 %).
+- Regresión lineal y Spearman de la envolvente normalizada contra el tiempo desde el inicio de la contracción, con todas las ventanas después del transitorio (2 s hasta el fin). El intercepto es el valor de la recta en el inicio de la contracción.
+- Tiempo hasta el fallo = fin_contraccion − inicio_contraccion.
+
+3. RESULTADOS POR PARTICIPANTE
+------------------------------------------------------------------------------
+  Sujeto Ens. Fallo(s)  Pend.%/s    R²   p reg    rho  Final%  Borg i/f
+  S01    E01      45.0    +0.317  0.18 < 0.001   0.41   115.0  0.5/6   
+  S02    E01      38.0    +0.363  0.14   0.001   0.35   117.8  1.0/5   
+  S03    E01      30.0    +0.526  0.16   0.002   0.41   114.3  0.0/6   
+  S04    E01      60.0    +0.419  0.28 < 0.001   0.51   126.4  0.0/5   
+  S05    E01      34.0    +0.799  0.35 < 0.001   0.60   124.6  0.5/5   
+  S06    E01      41.0    +0.449  0.18 < 0.001   0.40   119.8  0.0/5   
+  S08    E01      27.0    +0.408  0.09   0.041   0.28   108.7  0.0/6   
+  S09    E01      36.0    +1.115  0.61 < 0.001   0.81   125.9  1.0/7   
+
+4. RESULTADOS DE GRUPO
+------------------------------------------------------------------------------
+n = 8 participantes
+  Variable                            n    media      DE  mediana       RIQ (Q1–Q3)     mín     máx
+  Pendiente de la envolvente (%/s)    8     0.55    0.27     0.43    0.20 (0.4–0.6)    0.32    1.11
+  Envolvente final (% del basal)      8   119.04    6.33   118.79 10.09 (114.8–124.9)  108.66  126.42
+  Tiempo hasta el fallo (s)           8    38.88   10.29    37.00  9.01 (33.0–42.0)   27.00   60.01
+  Borg CR10 inicial                   8     0.38    0.44     0.25    0.62 (0.0–0.6)    0.00    1.00
+  Borg CR10 final                     8     5.62    0.74     5.50    1.00 (5.0–6.0)    5.00    7.00
+
+Normalidad (Shapiro-Wilk):
+  Diferencias final − inicial: W = 0.935, p = 0.565 → no se rechaza la normalidad
+  Pendientes:                  W = 0.798, p = 0.027
+
+Wilcoxon de rangos con signo (bilateral):
+  Envolvente final vs inicial:
+    n = 8 (pares con diferencia ≠ 0), W+ = 36, W− = 0, p = 0.008 (exacto) → significativo a α = 0.05
+    Z = 2.52, r = Z/√n = 0.89  (r > 0: final mayor que inicial)
+  Pendientes vs 0:
+    n = 8 (pares con diferencia ≠ 0), W+ = 36, W− = 0, p = 0.008 (exacto) → significativo a α = 0.05
+    Z = 2.52, r = Z/√n = 0.89  (r > 0: pendientes positivas)
+
+t pareada (final vs inicial):
+  t(7) = 8.510, p = < 0.001; diferencia media = 19.04 %; d de Cohen (d_z = media / DE de las diferencias) = 3.01
+
+Media de la pendiente: 0.549 %/s, IC 95 % [0.322, 0.777] (distribución t)
+Spearman envolvente final vs Borg final: rho = -0.326, p = 0.431 (n = 8)
+
+5. NOTAS
+------------------------------------------------------------------------------
+- Tamaño de efecto de Wilcoxon: la prueba exacta no produce Z, así que Z se obtiene de la aproximación normal del estadístico W+ (suma de rangos de las diferencias positivas): Z = (W+ − n(n+1)/4) / √(n(n+1)(2n+1)/24 − Σ(t³−t)/48), con corrección por empates y sin corrección de continuidad; r = Z/√n, con n = pares con diferencia distinta de cero. Referencia orientativa: |r| ≈ 0.1 pequeño, 0.3 mediano, 0.5 grande.
+- El valor p de la regresión de cada participante es solo descriptivo: las ventanas se traslapan 50 % y no son independientes, así que ese p es optimista. La inferencia del estudio es la de grupo (Wilcoxon de las pendientes contra 0).
+- La envolvente inicial vale 100 % por definición (es la referencia de la normalización).
+- 1 participante(s) terminaron por «60 s alcanzados» (S04): su tiempo hasta el fallo es un mínimo (dato censurado), no un fallo real.
+
+*** DATOS DE SIMULADOR: estos resultados solo prueban el script. ***

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Si usas este trabajo, cítalo así."
+title: "Parche inteligente EMG para el monitoreo de la fatiga neuromuscular en el bíceps braquial"
+type: software
+date-released: 2026-12-05
+license: MIT
+authors:
+  - given-names: "Laura Jazmín"
+    family-names: "Urzúa Villafaña"
+  - given-names: "Christofer Martín"
+    family-names: "Rojas Ruiz"
+  - given-names: "Juan Gibrán"
+    family-names: "Neri González"
+  - given-names: "Júpiter"
+    family-names: "Vega Echevarría"
+  - given-names: "Moisés Alberto"
+    family-names: "Gracia Miranda"
+  - given-names: "Genaro Israel"
+    family-names: "Díaz Alcantar"
+keywords: [sEMG, electromiografía, fatiga neuromuscular, ESP32, bíceps braquial]
