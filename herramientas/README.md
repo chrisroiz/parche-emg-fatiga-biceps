@@ -39,3 +39,19 @@ python3 fig_fisio.py && python3 fig_arquitectura.py && python3 fig_flujo.py && p
 ```
 
 La maqueta usa las fuentes Helvetica Neue y Avenir Next Condensed (incluidas en macOS).
+
+### Versión editable en PowerPoint (`cartel/pptx/`)
+
+`docs/cartel/Cartel_Parche_EMG_90x120cm_v3.pptx` es una diapositiva de 90 × 120 cm con textos, listas y tablas editables. Las figuras van como SVG: en PowerPoint, clic derecho → *Convertir en forma* para editar sus partes. Para regenerarla desde la maqueta HTML (requiere python-pptx, Pillow y fontTools):
+
+```bash
+cd herramientas/cartel && mkdir -p pptx/salida
+python3 pptx/preparar.py . pptx/medir.js          # crea medir_pptx.html
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=3402,4536 \
+  --virtual-time-budget=8000 --dump-dom "file://$PWD/medir_pptx.html" > pptx/salida/dom.html
+python3 -c "import re,html,json;d=open('pptx/salida/dom.html').read();open('pptx/salida/medidas.json','w').write(html.unescape(re.search(r'<pre id=\"medidas\"[^>]*>(.*?)</pre>',d,re.S).group(1)))"
+python3 pptx/png_y_fondo.py pptx/salida/medidas.json img pptx/salida
+python3 pptx/generar_pptx.py pptx/salida/medidas.json img pptx/salida pptx/salida/fondo.png cartel.pptx
+```
+
+`generar_pptx.py` mide cada párrafo con las fuentes del sistema; si PowerPoint necesitaría una línea más (no divide palabras con guion), reduce un poco el espaciado entre letras.

@@ -14,3 +14,5 @@ herramientas/cartel/cartel.pdf
 herramientas/cartel/prev*.png
 # Arduino
 build/
+herramientas/cartel/medir_pptx.html
+herramientas/cartel/pptx/salida/
