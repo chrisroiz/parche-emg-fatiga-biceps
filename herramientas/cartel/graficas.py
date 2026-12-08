@@ -5,8 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-RAIZ = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RAIZ / "software"))
+sys.path.insert(0, "/Volumes/Chris's/INBI/Proyecto_Final_aco/adquisicion_EMG")
 import analizar_envolvente as A  # noqa: E402
 
 OUT = Path(__file__).parent / "img"
@@ -34,7 +33,7 @@ ejes(ax)
 fig.savefig(OUT / "banco.svg", bbox_inches="tight"); plt.close(fig)
 
 # ---- envolvente de una señal de tendencia conocida
-d = RAIZ / "datos" / "simulador" / "S09"
+d = Path("/Volumes/Chris's/INBI/Registros_EMG_PRUEBAS_SIMULADOR/S09")
 ruta = next(d.glob("S09_E01_*.csv"))
 a = A.analizar_archivo(ruta, ruta.name, "S09", "E01", "OK")
 c, r = a.curvas, a.resultados

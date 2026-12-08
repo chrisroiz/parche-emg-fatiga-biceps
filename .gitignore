@@ -12,6 +12,7 @@ herramientas/cartel/img/foto_*
 herramientas/cartel/cartel_final.html
 herramientas/cartel/cartel.pdf
 herramientas/cartel/prev*.png
+herramientas/cartel/full.png
 # Arduino
 build/
 herramientas/cartel/medir_pptx.html

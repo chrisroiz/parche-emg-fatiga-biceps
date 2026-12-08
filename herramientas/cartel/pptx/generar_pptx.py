@@ -166,16 +166,15 @@ for c in J["cajas"]:
     x, y, w, h = c["rect"]
     nombre = "Caja " + (c["cls"] or c["tag"].lower())
     if c["bg"] or c["borde"]:
-        # la borde CSS va por dentro de la caja; PowerPoint la centra en el contorno
         r = c["rect"]
-        if c["borde"]:
+        if c["borde"]:  # el borde CSS va por dentro; PowerPoint lo centra en el contorno
             d = c["borde"]["w"] / 72 * 25.4 / 2
             r = [x + d, y + d, w - 2 * d, h - 2 * d]
         forma(r, c["bg"], c["radio"], c["borde"], nombre)
-    if c["lineaSup"]:
-        forma([x, y, w, c["lineaSup"]["w"] / 72 * 25.4], c["lineaSup"]["c"], nombre=nombre + " (línea)")
-    if c["lineaIzq"]:
-        forma([x, y, c["lineaIzq"]["w"], h], c["lineaIzq"]["c"], nombre=nombre + " (barra)")
+    for lado, l in c.get("lados", {}).items():
+        g = l["w"]
+        rr = {"Top": [x, y, w, g], "Bottom": [x, y + h - g, w, g], "Left": [x, y, g, h], "Right": [x + w - g, y, g, h]}[lado]
+        forma(rr, l["c"], nombre=f"Línea ({lado.lower()}) " + (c["cls"] or c["tag"].lower()))
 
 # remates de las reglas de sección (pseudo-elementos ::before y ::after)
 for (x, y, w, h) in J["reglas"]:
@@ -183,12 +182,13 @@ for (x, y, w, h) in J["reglas"]:
     forma([x + w - 2.3, y - 0.9, 2.3, 2.3], "#" + COB, nombre="Regla (punto)", prst=MSO_SHAPE.OVAL)
 
 # chevrones del subtítulo
-if J.get("chev"):
-    x0, y0, _, h = J["chev"]
+for ch in J.get("chevs", []):
+    x0, y0, wch, h = ch["rect"]
     for i in range(4):
-        bx = x0 + i * (9 + 1.2); by = y0 + (h - 11) / 2 + 0.1
-        s = 0.9
-        pts = [(bx + 1.5 * s, by + 1 * s), (bx + 7.5 * s, by + 6 * s), (bx + 1.5 * s, by + 11 * s)]
+        s = (wch - 3 * 1.2) / 4 / 10
+        bx = x0 + i * (10 * s + 1.2); by = y0 + (h - 12 * s) / 2
+        xs_ = (1.5, 7.5, 1.5) if not ch["der"] else (8.5, 2.5, 8.5)
+        pts = [(bx + xs_[0] * s, by + 1 * s), (bx + xs_[1] * s, by + 6 * s), (bx + xs_[2] * s, by + 11 * s)]
         fb = slide.shapes.build_freeform(E(pts[0][0]), E(pts[0][1]), scale=1.0)
         fb.add_line_segments([(E(px), E(py)) for px, py in pts[1:]], close=False)
         sh = fb.convert_to_shape(); sh.fill.background()
@@ -271,6 +271,16 @@ for t in J["tablas"]:
 # ---------- 4. listas ----------
 for L in J["listas"]:
     x, y, w, h = L["rect"]
+    if L["cls"] == "concl" and L["cols"] == 1:
+        for k, li in enumerate(L["items"]):
+            lx, ly, lw, lh_ = li["rect"]
+            tb = slide.shapes.add_textbox(E(lx), E(ly - 2), E(lw + 1.5), E(lh_ + 4)); tb.name = f"Conclusión {k+1:02d}"
+            tf = tb.text_frame; marco(tf)
+            p = tf.paragraphs[0]; p.line_spacing = Pt(44 * 1.0)
+            r = p.add_run(); r.text = f"{k+1:02d}"; estilo_run(r, {"fam": "Avenir Next Condensed", "w": 800, "size": 44, "color": "#E1735A"})
+            p2 = tf.add_paragraph(); p2.space_before = Pt(2)
+            llenar(p2, li["runs"], li["base"], li["lh"])
+        continue
     tb = slide.shapes.add_textbox(E(x), E(y), E(w + 1.5), E(h + 2))
     tb.name = {"lista": "Lista", "concl": "Conclusiones", "refs": "Referencias"}.get(L["cls"], "Lista")
     tf = tb.text_frame; marco(tf)

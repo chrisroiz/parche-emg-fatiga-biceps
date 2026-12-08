@@ -24,13 +24,14 @@ soffice --headless --convert-to pdf --outdir docs/paper docs/paper/Paper_Sistema
 
 | Archivo | Qué hace |
 |---|---|
-| `fig_fisio.py` | Figura 1: vía neuromuscular, de la motoneurona al electrodo. |
-| `fig_arquitectura.py` | Figura 2: arquitectura en capas isométricas. |
+| `fig_fisio.py` | Figura 1: vía neuromuscular, de la motoneurona al electrodo (usa `_zoom_D.py` y `_zoom_E.py` para los acercamientos). |
+| `fig_arquitectura.py` | Figura 2: arquitectura con una ilustración por componente (el brazo y los electrodos están en `_brazo.py`). |
 | `fig_flujo.py` | Figura 5: diagrama de flujo del firmware y de la app. |
 | `fig_cambios.py` | Esquema de los cambios de la sEMG con la fatiga. |
 | `graficas.py` | Gráficas de banco y de la envolvente. |
 | `cartel.html` | Maqueta del cartel; `armar.sh` incrusta los SVG e imprime el PDF con Google Chrome. |
 | `protoboard_fuente.html` | Fuente de la ilustración en protoboard. |
+| `img/logo_*.png`, `img/qr_*.png` | Logotipos institucionales y códigos QR de las referencias y del repositorio. |
 
 ```bash
 cd herramientas/cartel
@@ -42,7 +43,7 @@ La maqueta usa las fuentes Helvetica Neue y Avenir Next Condensed (incluidas en 
 
 ### Versión editable en PowerPoint (`cartel/pptx/`)
 
-`docs/cartel/Cartel_Parche_EMG_90x120cm_v3.pptx` es una diapositiva de 90 × 120 cm con textos, listas y tablas editables. Las figuras van como SVG: en PowerPoint, clic derecho → *Convertir en forma* para editar sus partes. Para regenerarla desde la maqueta HTML (requiere python-pptx, Pillow y fontTools):
+`docs/cartel/Cartel_Parche_EMG_90x120cm.pptx` es una diapositiva de 90 × 120 cm con textos, listas y tablas editables. Las figuras van como SVG: en PowerPoint, clic derecho → *Convertir en forma* para editar sus partes. Para regenerarla desde la maqueta HTML (requiere python-pptx, Pillow y fontTools):
 
 ```bash
 cd herramientas/cartel && mkdir -p pptx/salida

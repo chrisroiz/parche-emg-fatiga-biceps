@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "Si usas este trabajo, cítalo así."
 title: "Parche inteligente EMG para el monitoreo de la fatiga neuromuscular en el bíceps braquial"
 type: software
-date-released: 2026-12-05
+version: 1.0.0
+date-released: 2026-12-07
+repository-code: "https://github.com/chrisroiz/parche-emg-fatiga-biceps"
 license: MIT
 authors:
   - given-names: "Laura Jazmín"

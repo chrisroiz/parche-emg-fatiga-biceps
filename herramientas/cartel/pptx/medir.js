@@ -33,27 +33,26 @@
       base: estilo(el), runs: runs(el, extra && extra.skip) }, extra || {});
   }
   const out = { cajas: [], textos: [], listas: [], tablas: [], imagenes: [], svgs: [], reglas: [] };
-  // cajas decorativas: todo elemento con fondo o borde
+  // cajas decorativas: fondo y bordes por lado
   for (const el of document.querySelectorAll('.cartel *')) {
-    if (el.closest('svg') || el.tagName === 'svg' || el.closest('table')) continue;
+    if (el.closest('svg') || el.tagName === 'svg' || el.closest('table') || el.tagName === 'IMG') continue;
     const s = getComputedStyle(el); const bg = col(s.backgroundColor);
-    const bw = parseFloat(s.borderTopWidth); const bl = parseFloat(s.borderLeftWidth);
-    const tieneBorde = bw > 0 && s.borderTopStyle !== 'none';
-    const soloIzq = !tieneBorde && bl > 0 && s.borderLeftStyle !== 'none';
-    if (el.tagName === 'IMG') continue;
-    if (!bg && !tieneBorde && !soloIzq) continue;
-    // reglas solo arriba (autores, footer)
-    const top = tieneBorde && parseFloat(s.borderBottomWidth) === 0 && parseFloat(s.borderLeftWidth) === 0;
-    out.cajas.push({ cls: el.className, tag: el.tagName, rect: R(el), bg, radio: parseFloat(s.borderTopLeftRadius) / MM,
-      borde: tieneBorde && !top ? { w: bw * 0.75, c: col(s.borderTopColor) } : null,
-      lineaSup: top ? { w: bw * 0.75, c: col(s.borderTopColor) } : null,
-      lineaIzq: soloIzq ? { w: bl / MM, c: col(s.borderLeftColor) } : null,
+    const lados = {};
+    for (const k of ['Top', 'Right', 'Bottom', 'Left']) {
+      const w = parseFloat(s['border' + k + 'Width']);
+      if (w > 0 && s['border' + k + 'Style'] !== 'none') lados[k] = { w: w / MM, c: col(s['border' + k + 'Color']) };
+    }
+    const n = Object.keys(lados).length;
+    if (!bg && !n) continue;
+    const todos = n === 4 && new Set(Object.values(lados).map(l => l.w.toFixed(3))).size === 1;
+    out.cajas.push({ cls: String(el.className), tag: el.tagName, rect: R(el), bg, radio: parseFloat(s.borderTopLeftRadius) / MM,
+      borde: todos ? { w: lados.Top.w / 25.4 * 72, c: lados.Top.c } : null, lados: todos ? {} : lados,
       conTexto: !!el.matches('.pildora, .eq, .insignia .pil, p.banda-peri') });
   }
   // reglas con pseudo-elementos
   for (const el of document.querySelectorAll('.regla')) out.reglas.push(R(el));
   // textos simples
-  const simples = '.kicker span, h1, .titulo2, .sub > span:last-child, .insignia .pil, .insignia .fecha span, .autores span, h2, .eng, p, figcaption, .eq, .pildora, .cifra b, .cifra span, footer span';
+  const simples = '.kicker span, h1, .titulo2, .sub > span:not(.chev), .insignia .pil, .insignia .fecha span, .autores span, div.autores, .kicker:not(:has(span)), h2, .eng, p, figcaption, .eq, .pildora, .cifra b, .cifra span, footer span';
   for (const el of document.querySelectorAll(simples)) {
     if (el.closest('svg') || el.closest('table') || el.matches('figcaption *, p *, h2 *')) continue;
     if (el.matches('.cifra *') && false) continue;
@@ -74,6 +73,6 @@
   }
   for (const im of document.querySelectorAll('img')) out.imagenes.push({ src: im.getAttribute('src'), rect: R(im), foto: im.classList.contains('foto') });
   for (const sv of document.querySelectorAll('svg.fig')) out.svgs.push({ id: sv.getAttribute('data-n'), rect: R(sv) });
-  const ch = document.querySelector('.chev'); if (ch) out.chev = R(ch);
+  out.chevs = [...document.querySelectorAll('.chev')].map(c => ({ rect: R(c), der: c.classList.contains('der') }));
   return out;
 })
